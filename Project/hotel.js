@@ -33,6 +33,7 @@ orderButton.onclick=()=>{
         "https://wa.me/" + receiverNumber +
         "?text=" + encodeURIComponent(message);
 
-    window.open(whatsappURL, "_blank");
+    window.open(whatsappURL, "_blank"); 
+    
 };
        
