@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSphere Admin Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172554}
+header{background:#10266b;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;font-size:14px}
+.logout{background:white;color:#10266b}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.welcome{margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.card h3{margin-top:0;color:#10266b}
+.card p{color:#64748b;min-height:35px}
+.open-btn,.primary{background:#10266b;color:white}
+#status{margin-top:20px;color:#64748b}
+.panel{display:none;background:white;padding:25px;border-radius:12px;margin-top:25px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.panel h2{margin-top:0}
+.field{margin-bottom:16px}
+label{display:block;margin-bottom:7px;font-weight:bold}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+#result{margin-top:18px;overflow-wrap:anywhere}
+.secondary{background:#e2e8f0;color:#172554;margin-left:8px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>EduSphere Admin</h2>
+<button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main>
+
+<div class="welcome">
+<h1>Welcome, Administrator!</h1>
+<p>Manage your school's activities from one place.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Student Management</h3>
+<p>Add students and manage student accounts.</p>
+<button class="open-btn" onclick="showStudentForm()">Open</button>
+</div>
+
+<!-- <div class="card">
+<h3>Teacher Management</h3>
+<p>Manage teacher accounts and assignments.</p>
+<button class="open-btn" onclick="comingSoon()">Open</button>
+</div> -->
+<div class="card">
+  <h3>Teacher Management</h3>
+  <p>Create teacher accounts and generate activation tokens.</p>
+  <button class="open-btn" onclick="showTeacherForm()">Open</button>
+  </div>
+
+<div class="card">
+<h3>Classes & Divisions</h3>
+<p>Manage classes and student divisions.</p>
+<button class="open-btn" onclick="comingSoon()">Open</button>
+</div>
+
+<div class="card">
+<h3>Attendance</h3>
+<p>Manage and review student attendance.</p>
+<button class="open-btn" onclick="comingSoon()">Open</button>
+</div>
+
+<div class="card">
+<h3>Fee Management</h3>
+<p>Manage fee structures and payments.</p>
+<button class="open-btn" onclick="comingSoon()">Open</button>
+</div>
+
+<div class="card">
+<h3>Notices & Homework</h3>
+<p>Manage school announcements and homework.</p>
+<button class="open-btn" onclick="comingSoon()">Open</button>
+</div>
+
+</div>
+
+<p id="status">Checking administrator session...</p>
+
+<section class="panel" id="studentPanel">
+
+<h2>Add New Student</h2>
+
+<form id="studentForm">
+
+<div class="field">
+<label>Student Full Name</label>
+<input type="text" id="fullName" required>
+</div>
+
+<div class="field">
+<label>Admission Number</label>
+<input type="text" id="admissionNumber" required>
+</div>
+
+<div class="field">
+<label>Email (Optional)</label>
+<input type="email" id="email">
+</div>
+
+<!-- <div class="field">
+<label>Class Section ID</label>
+<input type="number" id="classSectionId" min="1" required>
+</div> -->
+
+<div class="field">
+  <label>Select Class and Division</label>
+  <select id="classSectionId" required>
+  <option value="">Loading classes...</option>
+  </select>
+  </div>
+
+<!-- <div class="field">
+  <label>Select Class and Division</label>
+  <select id="classSectionId" required>
+  <option value="">Loading classes...</option>
+  </select>
+  </div> -->
+
+<div class="field">
+<label>Roll Number</label>
+<input type="text" id="rollNumber" required>
+</div>
+
+<button class="primary" type="submit" id="createBtn">Create Student</button>
+<button class="secondary" type="button" onclick="closeStudentForm()">Close</button>
+
+</form>
+
+<div id="result"></div>
+
+</section>
+
+<section class="panel" id="teacherPanel">
+
+  <h2>Add New Teacher</h2>
+  
+  <form id="teacherForm">
+  
+  <div class="field">
+  <label>Teacher Full Name</label>
+  <input type="text" id="teacherName" required>
+  </div>
+  
+  <div class="field">
+  <label>Email ID</label>
+  <input type="email" id="teacherEmail" required>
+  </div>
+  
+  <div class="field">
+  <label>Employee ID</label>
+  <input type="text" id="employeeId" required>
+  </div>
+  
+  <button class="primary" type="submit" id="createTeacherBtn">
+  Create Teacher
+  </button>
+  
+  <button class="secondary" type="button" onclick="closeTeacherForm()">
+  Close
+  </button>
+  
+  </form>
+  
+  <div id="teacherResult"></div>
+  
+  </section>
+
+</main>
+
+<script>
+const token = sessionStorage.getItem("eduSphereAdminToken");
+
+if (!token) {
+  alert("Please log in as administrator first.");
+  window.location.href = "admin.html";
+} else {
+  fetch("/api/admin-test", {
+    headers: {
+      "Authorization": "Bearer " + token
+    }
+  })
+  .then(async response => {
+    if (!response.ok) throw new Error("Admin session could not be verified.");
+    document.getElementById("status").textContent =
+      "Administrator session verified successfully.";
+  })
+  .catch(error => {
+    document.getElementById("status").textContent = error.message;
+  });
+}
+
+async function loadStudentOptions() {
+  const select = document.getElementById("classSectionId");
+  select.innerHTML = '<option value="">Loading...</option>';
+
+  try {
+    const response = await fetch("/api/admin/student-options", {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not load classes.");
+    }
+
+    select.innerHTML = '<option value="">Select Class and Division</option>';
+
+    data.sections.forEach(section => {
+      const option = document.createElement("option");
+      option.value = section.class_section_id;
+      option.textContent =
+        "Class " + section.class_name + " - Division " + section.division_name;
+      select.appendChild(option);
+    });
+
+  } catch (error) {
+    select.innerHTML = '<option value="">Could not load classes</option>';
+    document.getElementById("result").textContent = error.message;
+  }
+}
+
+// function showStudentForm() {
+//   document.getElementById("studentPanel").style.display = "block";
+//   document.getElementById("result").textContent = "";
+//   document.getElementById("studentPanel").scrollIntoView({behavior:"smooth"});
+// }
+function showStudentForm() {
+  document.getElementById("studentPanel").style.display = "block";
+  document.getElementById("result").textContent = "";
+  loadStudentOptions();
+  document.getElementById("studentPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closeStudentForm() {
+  document.getElementById("studentPanel").style.display = "none";
+}
+
+function comingSoon() {
+  alert("This management section is not connected yet.");
+}
+
+function showTeacherForm() {
+  document.getElementById("teacherPanel").style.display = "block";
+  document.getElementById("teacherResult").textContent = "";
+  document.getElementById("teacherPanel").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeTeacherForm() {
+  document.getElementById("teacherPanel").style.display = "none";
+}
+
+document.getElementById("teacherForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("createTeacherBtn");
+  const result = document.getElementById("teacherResult");
+
+  button.disabled = true;
+  button.textContent = "Creating...";
+  result.textContent = "";
+
+  const teacherData = {
+    fullName: document.getElementById("teacherName").value.trim(),
+    email: document.getElementById("teacherEmail").value.trim(),
+    employeeId: document.getElementById("employeeId").value.trim(),
+    role: "TEACHER"
+  };
+
+  try {
+    const response = await fetch("/api/admin/create-user", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify(teacherData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Teacher creation failed.");
+    }
+
+    const message = document.createElement("p");
+    message.textContent = data.message;
+    result.appendChild(message);
+
+    const label = document.createElement("p");
+    label.textContent = "Teacher activation token (save securely):";
+    result.appendChild(label);
+
+    const tokenField = document.createElement("textarea");
+    tokenField.value = data.activationToken;
+    tokenField.readOnly = true;
+    tokenField.style.width = "100%";
+    tokenField.style.minHeight = "90px";
+    result.appendChild(tokenField);
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "Copy Activation Token";
+    copyButton.className = "primary";
+    copyButton.type = "button";
+
+    copyButton.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(data.activationToken);
+        copyButton.textContent = "Copied!";
+      } catch {
+        copyButton.textContent = "Copy failed — select the token manually";
+      }
+    };
+
+    result.appendChild(copyButton);
+
+    document.getElementById("teacherForm").reset();
+
+  } catch (error) {
+    result.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Teacher";
+  }
+});
+
+document.getElementById("studentForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("createBtn");
+  const result = document.getElementById("result");
+
+  button.disabled = true;
+  button.textContent = "Creating...";
+  result.textContent = "";
+
+  const studentData = {
+    fullName: document.getElementById("fullName").value.trim(),
+    admissionNumber: document.getElementById("admissionNumber").value.trim(),
+    email: document.getElementById("email").value.trim() || null,
+    classSectionId: document.getElementById("classSectionId").value,
+    rollNumber: document.getElementById("rollNumber").value.trim(),
+    role: "STUDENT"
+  };
+
+  try {
+    const response = await fetch("/api/admin/create-user", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify(studentData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Student creation failed.");
+    }
+
+    result.innerHTML = "";
+    const message = document.createElement("p");
+    message.textContent = data.message;
+    result.appendChild(message);
+
+    const tokenLabel = document.createElement("p");
+    tokenLabel.textContent = "Activation token (save this securely):";
+    result.appendChild(tokenLabel);
+
+    const tokenField = document.createElement("textarea");
+    tokenField.value = data.activationToken;
+    tokenField.readOnly = true;
+    tokenField.style.width = "100%";
+    tokenField.style.minHeight = "90px";
+    result.appendChild(tokenField);
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "Copy Activation Token";
+    copyButton.className = "primary";
+    copyButton.type = "button";
+    copyButton.onclick = async () => {
+      await navigator.clipboard.writeText(data.activationToken);
+      copyButton.textContent = "Copied";
+    };
+    result.appendChild(copyButton);
+
+    document.getElementById("studentForm").reset();
+
+  } catch (error) {
+    result.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Student";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("eduSphereAdminToken");
+  window.location.href = "admin.html";
+});
+</script>
+
+</body>
+</html>

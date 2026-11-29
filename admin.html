@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSphere - Admin Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #10266b, #087eaa);
+    }
+
+    .login-box {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #10266b;
+      margin-bottom: 8px;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 28px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 15px;
+      background: #10266b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-box">
+    <h1>EduSphere</h1>
+    <p>Administrator Login</p>
+
+    <input id="identifier" type="text"
+      placeholder="Admin email" autocomplete="username">
+
+    <input id="password" type="password"
+      placeholder="Admin password" autocomplete="current-password">
+
+    <button id="loginBtn">Login</button>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const API = "http://localhost:3000";
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const identifier = document.getElementById("identifier").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      if (!identifier || !password) {
+        message.textContent = "Please enter both fields.";
+        message.style.color = "red";
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ identifier, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Login failed.");
+        }
+
+        if (data.user.role !== "ADMIN") {
+          throw new Error("This account is not an administrator.");
+        }
+
+        sessionStorage.setItem("eduSphereAdminToken", data.token);
+
+        // message.textContent = "Admin login successful!";
+        // message.style.color = "green";
+        message.textContent = "Admin login successful!";
+message.style.color = "green";
+
+window.location.href = "/HTML/admin-dashboard.html";
+
+      } catch (error) {
+        message.textContent = error.message;
+        message.style.color = "red";
+      }
+    });
+  </script>
+</body>
+</html>
