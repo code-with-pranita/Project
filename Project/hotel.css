@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background-color: #f7f3eb; /* Light cream background */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: space-between; /* Pushes left and right items apart */
+    align-items: center;            /* Vertically centers them */
+    padding: 20px 50px;
+  }
+  
+  .logo h1 {
+    color: #214e34; /* Dark forest green */
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 35px; /* Space between HOME, MENU, ABOUT */
+  }
+  
+  .nav-links a {
+    text-decoration: none; /* Removes default underline */
+    color: #214e34;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  
+  .nav-links a:hover {
+    color: #3c7a57;
+  }
+/* .pict{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+} */
+  .Thali{
+    /* padding-left:65%;  */
+    object-fit: cover;
+    /* margin-top: 1%; */
+    /* background-color: firebrick; */
+
+  }
+
+  .Slogan{
+    color:#f7f3eb;
+    margin-left: 25%;
+    font-size: 20px;
+    background-color:chartreuse;
+    margin-right: 150px;
+    /* margin-bottom: 120px; */
+    /* padding-top: 80%; */
+    
+    
+  }
+  .sslogan{
+    margin-left: 25%;
+    margin-top: 2%;
+  }
+
+  .Name{
+    /* background-color: firebrick; */
+    font-size: 50px;
+     /* padding-left: 90px;
+      */
+      margin-left: 20px;
+     background-color: aqua;
+     width: 170%; 
+     margin-bottom: 120%;
+
+  }
+  .pict{
+    background-color: firebrick;
+    display: flex;
+    align-items: center;
+    gap: 200px;
+  }
+
+   .Text{
+
+   padding-left: 150px;
+  } 
+  .Name1{
+    font-size: 100px;
+
+  }
+  .para{
+    font-size: 25px;
+  }
+  .but1{
+    margin-top: 50px;
+    font-size: 20px;
+    width:45%;
+    /* margin-right:20px; */
+  }
+  .button{
+    display: flex;
+    gap:30px;
+  }
+ .but2{
+    margin-top: 50px;
+    font-size: 20px;
+    width:35%;
+    /* margin-right:30px; */
+    height: 40px;
+ }
+
+ .head{
+    align-items: center;
+    padding-left: 40%;
+    font-size: 50px;
+    margin-top: 2%;
+    color:darkgreen;
+ }
+  
+.Section{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 150px 25px;
+    margin-top: 3%;
+
+}
+.dish{
+    flex: 1 1 calc(50%-15px);
+    min-width: 20px;
+    /* gap: 200px; */
+    margin-left: 150px;
+
+    
+}
+
+.North{
+    width:200px;
+    object-fit: cover;
+    display: block;
+    /* margin-left: 150px;; */
+    padding-right: 5%;
+    border-radius: 30%;
+}
+#ss{
+    height:70%;
+
+}
+#sb{
+    height:70%;
+}
+#sn{
+    height:70%;
+    /* padding-left: 40%; */
+}
+#sss{
+    height:70%;
+
+}
+#click{
+    margin-top: 20px;
+    height: 30px;
+    width:150px;
+    font-size: 20px;
+    background-color: lightgreen;
+}
