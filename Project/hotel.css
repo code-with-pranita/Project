@@ -248,4 +248,33 @@
     font-size: 14px;
     height: auto;
   }
-}
+  /* ...existing rules inside @media (max-width: 768px) such as .but2, .head, .Section... */
+
+  /* Shorten hero thali image */
+  .Thali {
+    width: 100%;
+    max-width: 280px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  /* Shorten and proportion all 4 menu images */
+  .dish {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .North,
+  #ss,
+  #sb,
+  #sn,
+  #sss {
+    width: 140px;
+    height: 120px;
+    padding-right: 0;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+} /* <-- This is the closing brace of @media (max-width: 768px) */
