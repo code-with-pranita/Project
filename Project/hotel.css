@@ -169,3 +169,83 @@
     font-size: 20px;
     background-color: rgb(130, 238, 130);
 }
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .pict {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 16px;
+  }
+
+  .Text {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .Name1 {
+    font-size: 44px;
+    line-height: 1.1;
+  }
+
+  .para {
+    font-size: 16px;
+  }
+
+  .button {
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .but1,
+  .but2 {
+    width: auto;
+    min-width: 0;
+    margin-top: 20px;
+    padding: 10px 14px;
+    font-size: 14px;
+    height: auto;
+    white-space: nowrap;
+  }
+
+  .head {
+    padding-left: 0;
+    text-align: center;
+    font-size: 30px;
+    margin-top: 24px;
+  }
+
+  .Section {
+    gap: 24px 12px;
+    padding: 0 12px;
+  }
+
+  .dish {
+    margin-left: 0;
+    flex: 1 1 calc(50% - 12px);
+    min-width: 0;
+  }
+
+  #click {
+    width: auto;
+    min-width: 110px;
+    padding: 6px 10px;
+    font-size: 14px;
+    height: auto;
+  }
+}
